@@ -1,8 +1,58 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#173d43"><meta name="description" content="用30個生活情境練習28個破音字，搭配漢語拼音、即時回饋與行字繞口令。"><title>破音字語境教室</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=qr-1"><script defer src="app.js?v=hui-three-readings-1"></script></head>
-<body><a class="skip" href="#main">跳到課程內容</a><header><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">字</span><span>破音字<span class="brand-sub">語境教室</span></span></a><nav aria-label="課程導覽"><a href="#practice">句子練習</a><a href="#reference">讀音小抄</a><a href="#challenge">繞口令</a><a href="#share">QR code</a></nav><button id="projector" class="quiet" aria-pressed="false" type="button">投影模式</button></header>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#173d43"><meta name="description" content="用30個生活情境練習28個破音字，搭配漢語拼音、即時回饋、段落朗讀與行字繞口令。"><title>破音字語境教室</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=qr-1"><script defer src="app.js?v=hui-three-readings-1"></script><style>
+#read-aloud article{max-width:72ch;margin-top:1.5rem}
+.read-aloud-paragraph{padding:1rem 0;border-top:1px solid var(--line)}
+.read-aloud-paragraph>p{margin:0 0 .65rem;line-height:1.9}
+.read-aloud-paragraph summary{cursor:pointer;color:var(--teal);width:fit-content;min-height:1.75em}
+.read-aloud-paragraph ul{margin:.5rem 0 0;padding-inline-start:1.5em}
+@media(max-width:850px){header nav{flex-wrap:wrap}}
+@media print{#read-aloud{display:none}}
+</style></head>
+<body><a class="skip" href="#main">跳到課程內容</a><header><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">字</span><span>破音字<span class="brand-sub">語境教室</span></span></a><nav aria-label="課程導覽"><a href="#practice">句子練習</a><a href="#reference">讀音小抄</a><a href="#read-aloud">段落朗讀</a><a href="#challenge">繞口令</a><a href="#share">QR code</a></nav><button id="projector" class="quiet" aria-pressed="false" type="button">投影模式</button></header>
 <main id="main"><section id="home" class="hero"><div><p class="eyebrow">生活華語 / 看懂意思，再選讀音</p><h1>讀懂一句話，<br>念對<span>每個字。</span></h1><p class="hero-copy">同一個字，放進不同詞語，就有不同的聲音。<br>從生活情境開始，找出讀音的線索。</p><a class="button" href="#practice">開始句子練習 <span aria-hidden="true">↗</span></a></div><div id="share" class="share-card"><img src="assets/course-qr.png" width="180" height="180" alt="破音字語境教室網站 QR code，掃描即可開啟本課程"><div><p class="eyebrow">一起進入課程</p><h2>掃描 QR code，用手機練習</h2><p>用手機相機掃描，即可開啟這個網站。</p><a class="secondary qr-download" href="assets/course-qr.png" download="polyphonic-class-qr.png">下載 QR code</a></div></div></section>
 <section id="practice"><div class="section-heading"><div><p class="eyebrow">01 / 在情境裡練習</p><h2>這個字，怎麼念？</h2></div></div><div class="practice-toolbar"><div class="page-tabs" role="group" aria-label="選擇題目範圍"><button type="button" data-page="0" aria-pressed="true">第1–10題</button><button type="button" data-page="1" aria-pressed="false">第11–20題</button><button type="button" data-page="2" aria-pressed="false">第21–30題</button></div><p id="progress" role="status" hidden>正在載入教材…</p></div><p id="storage-note" class="small" hidden>作答只儲存在此瀏覽器，不會上傳學生資料。</p><p id="load-error" role="alert" hidden></p><div class="practice-layout"><form id="quiz"><div id="questions"></div><div class="form-actions"><button id="check" type="submit" disabled>核對本頁答案</button><button id="retry" class="secondary" type="button">重做本頁</button></div><p id="page-result" class="result" aria-live="polite" hidden></p></form></div><div class="page-navigation"><button id="prev" class="secondary" type="button" disabled>← 上一頁</button><span id="page-number">1 / 3</span><button id="next" class="secondary" type="button">下一頁 →</button></div></section>
 <section id="reference" class="reference-section"><div class="section-heading"><div><p class="eyebrow">02 / 詞語與意思一起記</p><h2>一字多音，讀音小抄</h2><p>點開漢字，看看不同讀音的詞語與意思。只列本課用到的常見讀音。</p></div></div><div id="reading-list" class="reading-list"></div></section>
-<section id="challenge"><p class="eyebrow">03 / 進階挑戰</p><h2>你要是行，幹一行，行一行。</h2><p>「行」是可以、能幹，還是行業？先試著朗讀，再打開讀音提示。</p><div class="challenge-legend"><span><b>xíng</b> 可以、能幹</span><span><b>háng</b> 行業</span></div><div id="tongue-twister"></div><button id="challenge-reveal" type="button" class="secondary" aria-pressed="false">顯示「行」的讀音</button><p class="small">練習方法：先慢讀，說明每個「行」的意思，再試著連起來讀。</p></section>
+<section id="read-aloud">
+  <div class="section-heading"><div><p class="eyebrow">03 / 在文章裡練習</p><h2>段落朗讀練習</h2></div></div>
+  <p>先朗讀每一段，遇到不確定的破音字，就想想它在句子中的意思。讀完再展開拼音提示，核對後重讀一次。</p>
+  <article aria-labelledby="read-aloud-title">
+    <h3 id="read-aloud-title">園遊會的一天</h3>
+  <div class="read-aloud-paragraph">
+    <p>園遊會那天，我和幾個好朋友一起去學校，幾乎沒趕上車。教室裡，平常教我們中文的老師正在跟一位教授聊天。老師問我：「你還記得跟我借了一本書嗎？」我回答：「記得！我等一會兒就還給您。」</p>
+    <details>
+      <summary>第1段讀音提示</summary>
+      <ul><li>幾個 jǐ／幾乎 jī</li><li>好朋友 hǎo</li><li>教室、教授 jiào／教我們 jiāo</li><li>還記得 hái／還給 huán</li></ul>
+    </details>
+  </div>
+  <div class="read-aloud-paragraph">
+    <p>我們的攤位是賣麵包。我們從便利商店買了便宜的麵包來賣。班長先量了箱子大小，算出容量，我再數一數麵包數量，看是不是放得下。箱子太重了，我搬的時候碰倒了路邊的花盆。這時，門口有車正在倒車，我得繞到另一邊，重新把花盆擺好。</p>
+    <details>
+      <summary>第2段讀音提示</summary>
+      <ul><li>便利 biàn／便宜 pián</li><li>量了 liáng／容量、數量 liàng</li><li>數一數 shǔ／數量 shù</li><li>班長 zhǎng</li><li>太重 zhòng／重新 chóng</li><li>碰倒 dǎo／倒車 dào</li><li>我得 děi</li></ul>
+    </details>
+  </div>
+  <div class="read-aloud-paragraph">
+    <p>我對隔壁的抽獎攤位很好奇，因為我們拿到的抽獎券號碼都是奇數。結果我抽中了一張從101頂樓拍下的都市夜景相片，高興得笑了出來。朋友問我：「你笑得這麼開心，是不是很得意？」我說：「我的手氣的確不錯！」</p>
+    <details>
+      <summary>第3段讀音提示</summary>
+      <ul><li>好奇 hào，好奇的「奇」qí／奇數 jī</li><li>抽中 zhòng</li><li>高興 xìng</li><li>笑得 de／得意 dé</li></ul>
+    </details>
+  </div>
+  <div class="read-aloud-paragraph">
+    <p>班上有個同學為了請假拿了一張假的醫生證明給老師，被老師發現了，他答應老師以後不會再說謊。老師要他周末去當義工，幫助遇到災難而停電的社區一起度過難關。</p>
+    <details>
+      <summary>第4段讀音提示</summary>
+      <ul><li>請假 jià／假的 jiǎ</li><li>答應 yìng</li><li>災難 nàn／難關 nán</li></ul>
+    </details>
+  </div>
+  <div class="read-aloud-paragraph">
+    <p>收攤時，隔壁老闆笑著說：「今天生意興隆！我做這一行這麼久，很少看到學生賣得這麼快。你們真行！」剛開完會的會計師阿姨也來幫忙算錢。她一看到我就說：「你長高了，頭髮也留得好長！」我們拿起掃把，把地掃乾淨，才有空坐在操場上看看天空、聽聽音樂。回家時，我覺得很累，只想睡覺，但是今天真的很快樂。</p>
+    <details>
+      <summary>第5段讀音提示</summary>
+      <ul><li>興隆 xīng</li><li>這一行 háng／真行 xíng</li><li>開會 huì／會計師 kuài</li><li>長高 zhǎng／好長 cháng</li><li>掃把 sào／掃乾淨 sǎo</li><li>有空 kòng／天空 kōng</li><li>音樂 yuè／快樂 lè</li><li>睡覺 jiào／覺得 jué</li></ul>
+    </details>
+  </div>
+  </article>
+</section>
+<section id="challenge"><p class="eyebrow">04 / 進階挑戰</p><h2>你要是行，幹一行，行一行。</h2><p>「行」是可以、能幹，還是行業？先試著朗讀，再打開讀音提示。</p><div class="challenge-legend"><span><b>xíng</b> 可以、能幹</span><span><b>háng</b> 行業</span></div><div id="tongue-twister"></div><button id="challenge-reveal" type="button" class="secondary" aria-pressed="false">顯示「行」的讀音</button><p class="small">練習方法：先慢讀，說明每個「行」的意思，再試著連起來讀。</p></section>
 </main><footer><span>破音字語境教室 · 繁體中文</span><span>依教師提供的活動單製作。原始教材另存私人來源庫。</span></footer></body></html>
