@@ -20,7 +20,7 @@ $('challenge-reveal').addEventListener('click',()=>{challengeShown=!challengeSho
 function updateHeader(){const height=document.querySelector('header').getBoundingClientRect().height;document.documentElement.style.setProperty('--hint-top',(height+12)+'px');document.documentElement.style.scrollPaddingTop=(height+20)+'px';}
 $('projector').addEventListener('click',()=>{const on=document.body.classList.toggle('projector');$('projector').setAttribute('aria-pressed',String(on));$('projector').textContent=on?'一般模式':'投影模式';updateHeader();});
 updateHeader();new ResizeObserver(updateHeader).observe(document.querySelector('header'));
-(async()=>{try{const response=await fetch('data/lesson.json?v=worksheet-v2');if(!response.ok)throw Error('load');lesson=await response.json();if(lesson.questions.length!==30)throw Error('invalid lesson');try{const current=localStorage.getItem(STORE);
+(async()=>{try{const response=await fetch('data/lesson.json?v=worksheet-v2-q6');if(!response.ok)throw Error('load');lesson=await response.json();if(lesson.questions.length!==30)throw Error('invalid lesson');try{const current=localStorage.getItem(STORE);
 const stored=JSON.parse(current ?? localStorage.getItem('polyphone-context-v1') ?? '{}') ?? {};
 // Map the revised worksheet's unchanged questions to their original IDs.
 const previousIds=[1,2,3,4,5,0,7,0,9,10,11,13,14,15,16,17,0,19,20,21,22,0,24,0,25,26,27,0,0,30];
