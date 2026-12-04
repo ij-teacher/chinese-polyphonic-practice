@@ -1,10 +1,10 @@
 'use strict';
-const $=id=>document.getElementById(id),STORE='polyphone-context-v1';let lesson,page=0,answers={},checked={},challengeShown=false;
+const $=id=>document.getElementById(id),STORE='polyphone-context-v2';let lesson,page=0,answers={},checked={},challengeShown=false;
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
 const targets=q=>q.segments.filter(s=>typeof s!=='string');
 const key=(q,i)=>q.id+'-'+i;
 function save(){try{localStorage.setItem(STORE,JSON.stringify({answers,checked}));}catch{$('storage-note').textContent='此瀏覽器無法儲存進度；離開頁面後，答案可能不會保留。';}}
-function updateProgress(){let selected=0,right=0,graded=0;for(const q of lesson.questions)targets(q).forEach((s,i)=>{if(answers[key(q,i)])selected++;if(checked[q.id]){graded++;if(answers[key(q,i)]===s.answer)right++;}});$('progress').textContent='已選 '+selected+' / 65 個讀音'+(graded?' · 已核對 '+right+' / '+graded+' 正確':'');}
+function updateProgress(){let selected=0,right=0,graded=0,total=0;for(const q of lesson.questions)targets(q).forEach((s,i)=>{total++;if(answers[key(q,i)])selected++;if(checked[q.id]){graded++;if(answers[key(q,i)]===s.answer)right++;}});$('progress').textContent='已選 '+selected+' / '+total+' 個讀音'+(graded?' · 已核對 '+right+' / '+graded+' 正確':'');}
 function describe(s){return lesson.readings[s.char].find(r=>r.pinyin===s.answer);}
 function appendFeedback(q,article){const result=el('div',undefined,'feedback');result.id='feedback-'+q.id;result.setAttribute('aria-live','polite');result.hidden=!checked[q.id];if(checked[q.id]){let correct=0;targets(q).forEach((s,i)=>{const chosen=answers[key(q,i)],ok=chosen===s.answer;if(ok)correct++;const info=describe(s);result.append(el('p',(ok?'✓ ':chosen?'再試一次 · ':'尚未作答 · ')+s.char+' '+(i+1)+'：'+info.pinyin+'。'+info.example+'：'+info.meaning+'。',ok?'correct':'incorrect'));});article.dataset.correct=String(correct===targets(q).length);}article.append(result);}
 function render(){const container=$('questions');container.replaceChildren();for(const q of lesson.questions.slice(page*10,page*10+10)){const article=el('article',undefined,'question');article.id='question-'+q.id;const title=el('p',undefined,'question-title'),number=el('span',String(q.id).padStart(2,'0'),'q-number'),sentence=el('span');title.append(number,sentence);let i=0;for(const s of q.segments){if(typeof s==='string')sentence.append(document.createTextNode(s));else{const word=el('span',undefined,'target');word.append(document.createTextNode(s.char),el('sup','①②③'[i++]));sentence.append(word);}}article.append(title);const groups=el('div',undefined,'answer-groups');targets(q).forEach((s,i)=>{const group=el('fieldset',undefined,'answer-group');group.append(el('legend',s.char+' '+'①②③'[i]));const choices=el('div',undefined,'choices');const options=[...lesson.readings[s.char]].sort((a,b)=>a.pinyin.localeCompare(b.pinyin));for(const r of options){const choice=el('button',undefined,'choice');choice.type='button';choice.dataset.key=key(q,i);choice.dataset.value=r.pinyin;choice.dataset.question=q.id;choice.setAttribute('aria-pressed',String(answers[key(q,i)]===r.pinyin));choice.setAttribute('aria-label','第'+q.id+'題 '+s.char+' 第'+(i+1)+'個讀音 '+r.pinyin);choice.append(el('span',r.pinyin,'pinyin'));choices.append(choice);}group.append(choices);groups.append(group);});article.append(groups);appendFeedback(q,article);container.append(article);}document.querySelectorAll('[data-page]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.page)===page)));$('prev').disabled=page===0;$('next').disabled=page===2;$('page-number').textContent=(page+1)+' / 3';$('page-result').hidden=true;updateProgress();}
@@ -20,4 +20,17 @@ $('challenge-reveal').addEventListener('click',()=>{challengeShown=!challengeSho
 function updateHeader(){const height=document.querySelector('header').getBoundingClientRect().height;document.documentElement.style.setProperty('--hint-top',(height+12)+'px');document.documentElement.style.scrollPaddingTop=(height+20)+'px';}
 $('projector').addEventListener('click',()=>{const on=document.body.classList.toggle('projector');$('projector').setAttribute('aria-pressed',String(on));$('projector').textContent=on?'一般模式':'投影模式';updateHeader();});
 updateHeader();new ResizeObserver(updateHeader).observe(document.querySelector('header'));
-(async()=>{try{const response=await fetch('data/lesson.json?v=hui-three-readings-1');if(!response.ok)throw Error('load');lesson=await response.json();if(lesson.questions.length!==30)throw Error('invalid lesson');try{const stored=JSON.parse(localStorage.getItem(STORE)||'{}');for(const q of lesson.questions){targets(q).forEach((s,i)=>{const value=stored.answers?.[key(q,i)];if(lesson.readings[s.char].some(r=>r.pinyin===value))answers[key(q,i)]=value;});if(stored.checked?.[q.id]===true)checked[q.id]=true;}}catch{}render();renderReference();renderChallenge();$('check').disabled=false;}catch{$('load-error').hidden=false;$('load-error').textContent='教材暫時無法載入，請重新整理頁面。';$('progress').textContent='教材尚未載入';$('next').disabled=true;}})();
+(async()=>{try{const response=await fetch('data/lesson.json?v=worksheet-v2');if(!response.ok)throw Error('load');lesson=await response.json();if(lesson.questions.length!==30)throw Error('invalid lesson');try{const current=localStorage.getItem(STORE);
+const stored=JSON.parse(current ?? localStorage.getItem('polyphone-context-v1') ?? '{}') ?? {};
+// Map the revised worksheet's unchanged questions to their original IDs.
+const previousIds=[1,2,3,4,5,0,7,0,9,10,11,13,14,15,16,17,0,19,20,21,22,0,24,0,25,26,27,0,0,30];
+for(const q of lesson.questions){
+  const storedId=current===null?previousIds[q.id-1]:q.id;
+  if(!storedId)continue;
+  targets(q).forEach((s,i)=>{
+    const value=stored.answers?.[storedId+'-'+i];
+    if(lesson.readings[s.char].some(r=>r.pinyin===value))answers[key(q,i)]=value;
+  });
+  if(stored.checked?.[storedId]===true)checked[q.id]=true;
+}
+if(current===null)save();}catch{}render();renderReference();renderChallenge();$('check').disabled=false;}catch{$('load-error').hidden=false;$('load-error').textContent='教材暫時無法載入，請重新整理頁面。';$('progress').textContent='教材尚未載入';$('next').disabled=true;}})();
