@@ -53,7 +53,7 @@
 .catch-field {
   --block-height: 3.25rem;
   --paddle-bottom: 14px;
-  --paddle-height: 24px;
+  --paddle-height: 32px;
   position: relative;
   height: clamp(235px, 45vh, 410px);
   overflow: hidden;
@@ -83,26 +83,26 @@
 }
 
 .catch-paddle {
-  --paddle-light: #71f5df;
+  --paddle-light: #d9fff4;
   bottom: var(--paddle-bottom);
   width: min(24%, 8.5rem);
   height: var(--paddle-height);
-  border: 1px solid #4da198;
-  border-top: 4px solid var(--paddle-light);
-  border-radius: 4px 4px 11px 11px;
+  border: 2px solid var(--paddle-light);
+  border-top-width: 4px;
+  border-radius: 5px 5px 14px 14px;
   background:
-    repeating-linear-gradient(120deg, transparent 0 5px, #102c38 5px 8px) center / 44% 45% no-repeat,
-    linear-gradient(#3b8a89, #1e4154);
-  box-shadow: 0 0 12px -2px var(--paddle-light);
+    repeating-linear-gradient(120deg, transparent 0 5px, #10505e 5px 8px) center / 42% 40% no-repeat,
+    linear-gradient(#9bffe9, #58e3cb 52%, #209792);
+  box-shadow: 0 0 15px -1px #64f9dc, inset 0 -4px #137581;
 }
 
 .catch-paddle::before,
 .catch-paddle::after {
   content: "";
   position: absolute;
-  top: -10px;
-  width: 8px;
-  height: 13px;
+  top: -11px;
+  width: 9px;
+  height: 14px;
   border-radius: 2px;
   background: var(--paddle-light);
 }
@@ -112,11 +112,13 @@
 
 .catch-paddle.catch-paddle-hit {
   --paddle-light: #bcff9f;
+  background: linear-gradient(#bdff9e, #4bbb75);
   box-shadow: 0 0 16px var(--paddle-light);
 }
 
 .catch-paddle.catch-paddle-error {
-  --paddle-light: #ff9f8d;
+  --paddle-light: #ffb6a5;
+  background: linear-gradient(#ffb69a, #d56062);
   box-shadow: 0 0 12px var(--paddle-light);
 }
 
@@ -143,7 +145,7 @@
 }
 
 @keyframes catch-drop-out {
-  to { transform: translate(-50%, calc(var(--block-height) + 2.5rem)); }
+  to { transform: translate(-50%, calc(var(--block-height) + var(--paddle-height) + var(--paddle-bottom))); }
 }
 
 .catch-options, .catch-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
