@@ -34,7 +34,6 @@
       </figure>
     </div>
     <p id="catch-prompt" class="catch-prompt" tabindex="-1" hidden></p>
-    <p id="catch-feedback" class="catch-feedback" role="status" hidden></p>
     <div id="catch-field" class="catch-field" tabindex="0" role="group" aria-label="落下區，按左右鍵移動接板" hidden>
       <span class="catch-block"></span>
       <span class="catch-block"></span>
@@ -52,6 +51,7 @@
       <button id="catch-next" type="button" class="secondary" hidden>下一題</button>
       <button id="catch-reset" type="button" class="secondary" hidden>返回遊戲選單</button>
     </div>
+    <p id="catch-feedback" class="catch-feedback" role="status" hidden></p>
   </div>
   `;
   const intro = game.querySelector('#catch-intro');
@@ -203,10 +203,7 @@
     if (falling) {
       movePaddle(50);
       showBlocks();
-      if (restoreFocus) {
-        field.focus({ preventScroll: true });
-        prompt.scrollIntoView({ block: 'nearest', behavior: 'instant' });
-      }
+      if (restoreFocus) field.focus({ preventScroll: true });
       animationId = requestAnimationFrame(animate);
       return;
     }
@@ -216,7 +213,7 @@
       button.classList.remove('catch-correct', 'catch-incorrect');
       button.textContent = question.options[i];
     });
-    if (restoreFocus) prompt.focus();
+    if (restoreFocus) prompt.focus({ preventScroll: true });
   }
 
   function begin(timed) {
@@ -228,6 +225,7 @@
     reset.hidden = false;
     showScore();
     showRound();
+    prompt.scrollIntoView({ block: 'nearest', behavior: 'instant' });
   }
 
   function moveToPointer(event) {
@@ -280,7 +278,7 @@
     next.hidden = true;
     feedback.hidden = true;
     prompt.textContent = `遊戲完成！答對 ${correct}／${questions.length} 題。`;
-    if (restoreFocus) prompt.focus();
+    if (restoreFocus) prompt.focus({ preventScroll: true });
   }
 
   reset.addEventListener('click', () => {

@@ -25,6 +25,8 @@
 .catch-heading p, #catch-intro p { margin: 0.3rem 0 0.85rem; }
 .catch-score {
   flex-shrink: 0;
+  min-inline-size: 6rem;
+  text-align: center;
   padding: 0.2rem 0.75rem;
   border-radius: 999px;
   background: var(--ink);
@@ -173,7 +175,7 @@
 .catch-options, .catch-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 #catch-intro button { margin: 0 0.35rem 0.35rem 0; }
 .catch-actions:has(button:not([hidden])) { margin-top: 0.75rem; }
-.catch-feedback { margin: 0 0 0.75rem; font-weight: 700; }
+.catch-feedback { margin: 0.75rem 0 0; font-weight: 700; }
 #catch-game .catch-correct { background: #b8edc1; border-color: #63b378; color: #163322; }
 #catch-game .catch-incorrect { background: #ffb4a6; border-color: #c86b5a; color: #48221a; }
 
