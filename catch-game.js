@@ -20,7 +20,7 @@
   const score = game.querySelector('#catch-score');
   const prompt = game.querySelector('#catch-prompt');
   const field = game.querySelector('#catch-field');
-  const block = game.querySelector('#catch-block');
+  const blocks = [...field.querySelectorAll('.catch-block')];
   const paddle = game.querySelector('#catch-paddle');
   const choices = game.querySelector('#catch-options');
   const buttons = [...choices.querySelectorAll('button')];
@@ -28,13 +28,12 @@
   const next = game.querySelector('#catch-next');
   const reset = game.querySelector('#catch-reset');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const dropPositions = [24, 76, 39, 64];
-  const fallDuration = 3200;
+  const dropPositions = [12.5, 37.5, 62.5, 87.5];
+  const fallDuration = 6000;
   let round;
   let correct;
   let falling;
   let playing = false;
-  let option;
   let paddleX;
   let animationId;
   let elapsed;
@@ -61,8 +60,13 @@
     showScore();
 
     if (falling) {
-      block.hidden = selected === -1;
-      block.classList.add(matched ? 'catch-correct' : 'catch-incorrect');
+      blocks.forEach((block, i) => {
+        if (i === selected) {
+          block.classList.add(matched ? 'catch-correct' : 'catch-incorrect');
+        } else {
+          block.classList.add('catch-missed');
+        }
+      });
     } else {
       buttons[question.answer].classList.add('catch-correct');
       if (!matched) buttons[selected].classList.add('catch-incorrect');
@@ -80,12 +84,13 @@
     }
   }
 
-  function showBlock() {
-    block.textContent = questions[round].options[option];
-    block.style.left = `${dropPositions[(round + option) % dropPositions.length]}%`;
+  function showBlocks() {
+    blocks.forEach((block, i) => {
+      block.textContent = questions[round].options[i];
+      block.style.left = `${dropPositions[(round + i) % dropPositions.length]}%`;
+      block.classList.remove('catch-correct', 'catch-incorrect', 'catch-missed');
+    });
     field.style.setProperty('--fall-progress', 0);
-    block.classList.remove('catch-correct', 'catch-incorrect');
-    block.hidden = false;
     elapsed = 0;
     lastFrame = undefined;
   }
@@ -96,19 +101,14 @@
     const progress = Math.min(elapsed / fallDuration, 1);
     field.style.setProperty('--fall-progress', progress);
     if (progress === 1) {
-      const word = block.getBoundingClientRect();
       const catcher = paddle.getBoundingClientRect();
-      const overlap = Math.min(word.right, catcher.right) - Math.max(word.left, catcher.left);
-      if (overlap >= Math.min(word.width, catcher.width) / 3) {
-        finishRound(option);
-        return;
-      }
-      if (option === questions[round].answer) {
-        finishRound(-1);
-        return;
-      }
-      option += 1;
-      showBlock();
+      const selected = blocks.findIndex(block => {
+        const word = block.getBoundingClientRect();
+        const overlap = Math.min(word.right, catcher.right) - Math.max(word.left, catcher.left);
+        return overlap > Math.min(word.width, catcher.width) / 2;
+      });
+      finishRound(selected);
+      return;
     }
     animationId = requestAnimationFrame(animate);
   }
@@ -124,9 +124,8 @@
     choices.hidden = falling;
 
     if (falling) {
-      option = 0;
       movePaddle(50);
-      showBlock();
+      showBlocks();
       field.focus({ preventScroll: true });
       prompt.scrollIntoView({ block: 'nearest', behavior: 'instant' });
       animationId = requestAnimationFrame(animate);

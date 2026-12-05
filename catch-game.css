@@ -76,7 +76,7 @@
   top: calc(4px + var(--fall-progress, 0) * (100% - var(--block-height) - var(--paddle-height) - var(--paddle-bottom) - 4px));
   display: grid;
   place-items: center;
-  width: min(26%, 8rem);
+  width: min(22%, 8rem);
   height: var(--block-height);
   padding: 2px;
   border: 2px solid #fff0b7;
@@ -88,6 +88,14 @@
   font-weight: 700;
   line-height: 1.2;
   text-align: center;
+}
+
+.catch-block.catch-missed {
+  animation: catch-drop-out 240ms ease-in forwards;
+}
+
+@keyframes catch-drop-out {
+  to { transform: translate(-50%, calc(var(--block-height) + 2.5rem)); }
 }
 
 .catch-options, .catch-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
