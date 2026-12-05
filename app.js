@@ -33,4 +33,8 @@ for(const q of lesson.questions){
   });
   if(stored.checked?.[storedId]===true)checked[q.id]=true;
 }
-if(current===null)save();}catch{}render();renderReference();renderChallenge();$('check').disabled=false;}catch{$('load-error').hidden=false;$('load-error').textContent='教材暫時無法載入，請重新整理頁面。';$('progress').textContent='教材尚未載入';$('next').disabled=true;}})();
+if(current===null)save();}catch{}render();renderReference();renderChallenge();$('check').disabled=false;
+// The lesson grows above the game after a direct QR link has positioned it.
+if(location.hash==='#catch-game' && !$('catch-intro').hidden){
+  $('catch-game').scrollIntoView({behavior:'instant',block:'start'});
+}}catch{$('load-error').hidden=false;$('load-error').textContent='教材暫時無法載入，請重新整理頁面。';$('progress').textContent='教材尚未載入';$('next').disabled=true;}})();
