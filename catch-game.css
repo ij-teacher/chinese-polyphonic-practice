@@ -38,7 +38,7 @@
 .catch-field {
   --block-height: 3.25rem;
   --paddle-bottom: 14px;
-  --paddle-height: 16px;
+  --paddle-height: 24px;
   position: relative;
   height: clamp(235px, 45vh, 410px);
   overflow: hidden;
@@ -64,24 +64,24 @@
 .catch-paddle {
   --paddle-light: #71f5df;
   bottom: var(--paddle-bottom);
-  width: min(19%, 7rem);
+  width: min(24%, 8.5rem);
   height: var(--paddle-height);
   border: 1px solid #4da198;
-  border-top: 3px solid var(--paddle-light);
+  border-top: 4px solid var(--paddle-light);
   border-radius: 4px 4px 11px 11px;
   background:
     repeating-linear-gradient(120deg, transparent 0 5px, #102c38 5px 8px) center / 44% 45% no-repeat,
     linear-gradient(#3b8a89, #1e4154);
-  box-shadow: 0 4px 8px -3px var(--paddle-light);
+  box-shadow: 0 0 12px -2px var(--paddle-light);
 }
 
 .catch-paddle::before,
 .catch-paddle::after {
   content: "";
   position: absolute;
-  top: -8px;
-  width: 6px;
-  height: 10px;
+  top: -10px;
+  width: 8px;
+  height: 13px;
   border-radius: 2px;
   background: var(--paddle-light);
 }
@@ -128,7 +128,7 @@
 .catch-options, .catch-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 #catch-intro button { margin: 0 0.35rem 0.35rem 0; }
 .catch-actions:has(button:not([hidden])) { margin-top: 0.75rem; }
-.catch-feedback { margin: 0.75rem 0 0; font-weight: 700; }
+.catch-feedback { margin: 0 0 0.75rem; font-weight: 700; }
 #catch-game .catch-correct { background: #b8edc1; border-color: #63b378; color: #163322; }
 #catch-game .catch-incorrect { background: #ffb4a6; border-color: #c86b5a; color: #48221a; }
 

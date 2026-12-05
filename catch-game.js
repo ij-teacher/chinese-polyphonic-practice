@@ -25,18 +25,19 @@
   const choices = game.querySelector('#catch-options');
   const buttons = [...choices.querySelectorAll('button')];
   const feedback = game.querySelector('#catch-feedback');
-  const next = game.querySelector('#catch-next');
   const reset = game.querySelector('#catch-reset');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const dropPositions = [12.5, 37.5, 62.5, 87.5];
   const dropDelays = [0, 920, 370, 1550];
   const fallDuration = 6000;
+  const feedbackDuration = 3500;
   let round;
   let correct;
   let falling;
   let playing = false;
   let paddleX;
   let animationId;
+  let advanceTimer;
   let elapsed;
   let lastFrame;
   let pendingDrops;
@@ -77,12 +78,8 @@
     const result = matched ? '答對了！' : selected === -1 ? '沒接到！' : '再試試！';
     feedback.textContent = `${result}「${question.options[question.answer]}」和「${question.prompt.replace(/[「」]/g, '')}」的「${question.prompt.match(/「(.)」/)[1]}」都讀 ${question.reading}。`;
     feedback.hidden = false;
-    next.textContent = round + 1 === questions.length ? '查看成績' : '下一題';
-    next.hidden = false;
-    if (restoreFocus) {
-      next.focus({ preventScroll: true });
-      next.scrollIntoView({ block: 'nearest', behavior: 'instant' });
-    }
+    if (restoreFocus && !falling) prompt.focus({ preventScroll: true });
+    scheduleAdvance();
   }
 
   function showBlocks() {
@@ -130,21 +127,22 @@
     animationId = requestAnimationFrame(animate);
   }
 
-  function showRound() {
+  function showRound(restoreFocus = true) {
     const question = questions[round];
     playing = true;
     prompt.textContent = `第 ${round + 1}／${questions.length} 題　${question.prompt}`;
     prompt.hidden = false;
     feedback.hidden = true;
-    next.hidden = true;
     field.hidden = !falling;
     choices.hidden = falling;
 
     if (falling) {
       movePaddle(50);
       showBlocks();
-      field.focus({ preventScroll: true });
-      prompt.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+      if (restoreFocus) {
+        field.focus({ preventScroll: true });
+        prompt.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+      }
       animationId = requestAnimationFrame(animate);
       return;
     }
@@ -154,7 +152,7 @@
       button.classList.remove('catch-correct', 'catch-incorrect');
       button.textContent = question.options[i];
     });
-    prompt.focus();
+    if (restoreFocus) prompt.focus();
   }
 
   function begin(timed) {
@@ -190,30 +188,37 @@
     if (playing && field.hasPointerCapture(event.pointerId)) moveToPointer(event);
   });
   document.addEventListener('visibilitychange', () => {
+    if (!feedback.hidden) scheduleAdvance();
     if (!playing || !falling) return;
     cancelAnimationFrame(animationId);
     lastFrame = undefined;
     if (!document.hidden) animationId = requestAnimationFrame(animate);
   });
 
-  next.addEventListener('click', () => {
+  function scheduleAdvance() {
+    clearTimeout(advanceTimer);
+    if (!document.hidden) advanceTimer = setTimeout(advanceRound, feedbackDuration);
+  }
+
+  function advanceRound() {
+    const restoreFocus = game.contains(document.activeElement);
     round += 1;
     if (round < questions.length) {
-      showRound();
+      showRound(restoreFocus);
       return;
     }
     field.hidden = true;
     choices.hidden = true;
     feedback.hidden = true;
-    next.hidden = true;
     prompt.textContent = `遊戲完成！答對 ${correct}／${questions.length} 題。`;
-    prompt.focus();
-  });
+    if (restoreFocus) prompt.focus();
+  }
 
   reset.addEventListener('click', () => {
     playing = false;
     cancelAnimationFrame(animationId);
-    for (const element of [score, prompt, field, choices, feedback, next, reset]) element.hidden = true;
+    clearTimeout(advanceTimer);
+    for (const element of [score, prompt, field, choices, feedback, reset]) element.hidden = true;
     intro.hidden = false;
     start.focus({ preventScroll: true });
     start.scrollIntoView({ block: 'nearest', behavior: 'instant' });

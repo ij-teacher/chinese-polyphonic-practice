@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#173d43"><meta name="description" content="用30個生活情境練習30個破音字，搭配漢語拼音、即時回饋、段落朗讀與行字繞口令。"><title>破音字語境教室</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=twister-type"><link rel="stylesheet" href="catch-game.css?v=staggered"><script defer src="catch-game.js?v=staggered"></script><script defer src="app.js?v=worksheet-v2-q6-commas"></script><style>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#173d43"><meta name="description" content="用30個生活情境練習30個破音字，搭配漢語拼音、即時回饋、段落朗讀與行字繞口令。"><title>破音字語境教室</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=twister-type"><link rel="stylesheet" href="catch-game.css?v=auto-rounds"><script defer src="catch-game.js?v=auto-rounds"></script><script defer src="app.js?v=worksheet-v2-q6-commas"></script><style>
 #read-aloud article{max-width:72ch;margin-top:1.5rem}
 .read-aloud-paragraph{padding:1rem 0;border-top:1px solid var(--line)}
 .read-aloud-paragraph>p{margin:0 0 .65rem;line-height:1.9}
@@ -26,6 +26,7 @@
       <button id="catch-untimed" type="button" class="secondary">不限時練習</button>
     </div>
     <p id="catch-prompt" class="catch-prompt" tabindex="-1" hidden></p>
+    <p id="catch-feedback" class="catch-feedback" role="status" hidden></p>
     <div id="catch-field" class="catch-field" tabindex="0" role="group" aria-label="落下區，按左右鍵移動接板" hidden>
       <span class="catch-block"></span>
       <span class="catch-block"></span>
@@ -39,9 +40,7 @@
       <button type="button"></button>
       <button type="button"></button>
     </div>
-    <p id="catch-feedback" class="catch-feedback" role="status" hidden></p>
     <div class="catch-actions">
-      <button id="catch-next" type="button" hidden>下一題</button>
       <button id="catch-reset" type="button" class="secondary" hidden>返回遊戲選單</button>
     </div>
   </div>
