@@ -29,6 +29,7 @@
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const dropPositions = [12.5, 37.5, 62.5, 87.5];
   const dropDelays = [0, 920, 370, 1550];
+  const previousPositions = [];
   const fallDuration = 6000;
   const feedbackDuration = 1500;
   let round;
@@ -82,11 +83,27 @@
     scheduleAdvance();
   }
 
+  function shuffled(values) {
+    const result = [...values];
+    for (let i = result.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [result[i], result[j]] = [result[j], result[i]];
+    }
+    return result;
+  }
+
   function showBlocks() {
+    const positions = shuffled(dropPositions);
+    const prior = previousPositions[round];
+    if (prior && positions.every((position, i) => position === prior[i])) {
+      [positions[0], positions[1]] = [positions[1], positions[0]];
+    }
+    previousPositions[round] = positions;
+    const delays = shuffled(dropDelays);
     pendingDrops = blocks.map((block, index) => {
-      const delay = dropDelays[(round * 2 + index) % dropDelays.length];
+      const delay = delays[index];
       block.textContent = questions[round].options[index];
-      block.style.left = `${dropPositions[(round + index) % dropPositions.length]}%`;
+      block.style.left = `${positions[index]}%`;
       block.style.setProperty('--fall-progress', 0);
       block.classList.remove('catch-correct', 'catch-incorrect', 'catch-missed');
       block.hidden = delay > 0;
