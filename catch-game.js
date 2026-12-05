@@ -17,55 +17,77 @@
   const game = document.querySelector('#catch-game');
   const intro = game.querySelector('#catch-intro');
   const start = game.querySelector('#catch-start');
-  const untimed = game.querySelector('#catch-untimed');
   const score = game.querySelector('#catch-score');
   const prompt = game.querySelector('#catch-prompt');
   const field = game.querySelector('#catch-field');
-  const lanes = [...field.querySelectorAll('.catch-lane')];
-  const words = lanes.map(lane => lane.querySelector('.catch-word'));
+  const block = game.querySelector('#catch-block');
+  const paddle = game.querySelector('#catch-paddle');
+  const choices = game.querySelector('#catch-options');
+  const buttons = [...choices.querySelectorAll('button')];
   const feedback = game.querySelector('#catch-feedback');
   const next = game.querySelector('#catch-next');
   const reset = game.querySelector('#catch-reset');
-  const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const fallDuration = 8000;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const dropPositions = [24, 76, 39, 64];
+  const fallDuration = 3200;
   let round;
   let correct;
-  let selected;
   let falling;
   let playing = false;
+  let option;
+  let paddleX;
   let animationId;
   let elapsed;
   let lastFrame;
 
-  function selectLane(index) {
-    selected = index;
-    lanes.forEach((lane, i) => lane.classList.toggle('catch-selected', i === selected));
+  function movePaddle(x) {
+    const edge = 50 * paddle.offsetWidth / field.clientWidth;
+    paddleX = Math.max(edge, Math.min(100 - edge, x));
+    paddle.style.left = `${paddleX}%`;
   }
 
   function showScore() {
     score.textContent = `答對 ${correct} 題`;
   }
 
-  function finishRound() {
+  function finishRound(selected) {
+    const restoreFocus = game.contains(document.activeElement);
     playing = false;
     cancelAnimationFrame(animationId);
 
-    const focusWasInGame = game.contains(document.activeElement);
     const question = questions[round];
     const matched = selected === question.answer;
     if (matched) correct += 1;
     showScore();
 
-    lanes[question.answer].classList.add('catch-correct');
-    if (!matched && selected !== -1) lanes[selected].classList.add('catch-incorrect');
-    lanes.forEach(lane => { lane.disabled = true; });
+    if (falling) {
+      block.hidden = selected === -1;
+      block.classList.add(matched ? 'catch-correct' : 'catch-incorrect');
+    } else {
+      buttons[question.answer].classList.add('catch-correct');
+      if (!matched) buttons[selected].classList.add('catch-incorrect');
+      buttons.forEach(button => { button.disabled = true; });
+    }
 
-    const result = matched ? '接對了！' : selected === -1 ? '時間到！' : '再試試！';
+    const result = matched ? '答對了！' : selected === -1 ? '沒接到！' : '再試試！';
     feedback.textContent = `${result}「${question.options[question.answer]}」和「${question.prompt.replace(/[「」]/g, '')}」的「${question.prompt.match(/「(.)」/)[1]}」都讀 ${question.reading}。`;
     feedback.hidden = false;
     next.textContent = round + 1 === questions.length ? '查看成績' : '下一題';
     next.hidden = false;
-    if (focusWasInGame) next.focus({ preventScroll: true });
+    if (restoreFocus) {
+      next.focus({ preventScroll: true });
+      next.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    }
+  }
+
+  function showBlock() {
+    block.textContent = questions[round].options[option];
+    block.style.left = `${dropPositions[(round + option) % dropPositions.length]}%`;
+    field.style.setProperty('--fall-progress', 0);
+    block.classList.remove('catch-correct', 'catch-incorrect');
+    block.hidden = false;
+    elapsed = 0;
+    lastFrame = undefined;
   }
 
   function animate(now) {
@@ -74,8 +96,19 @@
     const progress = Math.min(elapsed / fallDuration, 1);
     field.style.setProperty('--fall-progress', progress);
     if (progress === 1) {
-      finishRound();
-      return;
+      const word = block.getBoundingClientRect();
+      const catcher = paddle.getBoundingClientRect();
+      const overlap = Math.min(word.right, catcher.right) - Math.max(word.left, catcher.left);
+      if (overlap >= Math.min(word.width, catcher.width) / 3) {
+        finishRound(option);
+        return;
+      }
+      if (option === questions[round].answer) {
+        finishRound(-1);
+        return;
+      }
+      option += 1;
+      showBlock();
     }
     animationId = requestAnimationFrame(animate);
   }
@@ -87,28 +120,31 @@
     prompt.hidden = false;
     feedback.hidden = true;
     next.hidden = true;
-    field.hidden = false;
-    field.classList.toggle('catch-falling', falling);
-    field.style.setProperty('--fall-progress', 0);
-    lanes.forEach((lane, i) => {
-      lane.disabled = false;
-      lane.classList.remove('catch-correct', 'catch-incorrect');
-      words[i].textContent = question.options[i];
-    });
-    selectLane(-1);
-    prompt.focus({ preventScroll: true });
+    field.hidden = !falling;
+    choices.hidden = falling;
 
     if (falling) {
-      elapsed = 0;
-      lastFrame = undefined;
+      option = 0;
+      movePaddle(50);
+      showBlock();
+      field.focus({ preventScroll: true });
+      prompt.scrollIntoView({ block: 'nearest', behavior: 'instant' });
       animationId = requestAnimationFrame(animate);
+      return;
     }
+
+    buttons.forEach((button, i) => {
+      button.disabled = false;
+      button.classList.remove('catch-correct', 'catch-incorrect');
+      button.textContent = question.options[i];
+    });
+    prompt.focus();
   }
 
   function begin(timed) {
     round = 0;
     correct = 0;
-    falling = timed && !motionPreference.matches;
+    falling = timed && !reducedMotion.matches;
     intro.hidden = true;
     score.hidden = false;
     reset.hidden = false;
@@ -116,19 +152,26 @@
     showRound();
   }
 
+  function moveToPointer(event) {
+    const bounds = field.getBoundingClientRect();
+    movePaddle(100 * (event.clientX - bounds.left) / bounds.width);
+  }
+
   start.addEventListener('click', () => begin(true));
-  untimed.addEventListener('click', () => begin(false));
-  lanes.forEach((lane, i) => lane.addEventListener('click', () => {
-    selectLane(i);
-    if (!falling) finishRound();
-  }));
-  game.addEventListener('keydown', event => {
-    if (!playing || !falling || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
-    if (event.target !== prompt && !field.contains(event.target)) return;
+  game.querySelector('#catch-untimed').addEventListener('click', () => begin(false));
+  buttons.forEach((button, i) => button.addEventListener('click', () => finishRound(i)));
+  field.addEventListener('keydown', event => {
+    if (!playing || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
     event.preventDefault();
-    const step = event.key === 'ArrowRight' ? 1 : -1;
-    const index = selected === -1 ? (step === 1 ? 0 : lanes.length - 1) : selected + step;
-    selectLane(Math.max(0, Math.min(lanes.length - 1, index)));
+    movePaddle(paddleX + (event.key === 'ArrowRight' ? 5 : -5));
+  });
+  field.addEventListener('pointerdown', event => {
+    if (!playing || event.button !== 0) return;
+    field.setPointerCapture(event.pointerId);
+    moveToPointer(event);
+  });
+  field.addEventListener('pointermove', event => {
+    if (playing && field.hasPointerCapture(event.pointerId)) moveToPointer(event);
   });
   document.addEventListener('visibilitychange', () => {
     if (!playing || !falling) return;
@@ -144,17 +187,19 @@
       return;
     }
     field.hidden = true;
+    choices.hidden = true;
     feedback.hidden = true;
     next.hidden = true;
     prompt.textContent = `遊戲完成！答對 ${correct}／${questions.length} 題。`;
-    prompt.focus({ preventScroll: true });
+    prompt.focus();
   });
 
   reset.addEventListener('click', () => {
     playing = false;
     cancelAnimationFrame(animationId);
-    for (const element of [score, prompt, field, feedback, next, reset]) element.hidden = true;
+    for (const element of [score, prompt, field, choices, feedback, next, reset]) element.hidden = true;
     intro.hidden = false;
     start.focus({ preventScroll: true });
+    start.scrollIntoView({ block: 'nearest', behavior: 'instant' });
   });
 })();
