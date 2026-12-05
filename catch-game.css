@@ -32,6 +32,28 @@
   font-size: 0.9rem;
 }
 
+#catch-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.catch-qr {
+  margin: 0;
+  max-width: 100%;
+  text-align: center;
+}
+
+.catch-qr img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto 0.35rem;
+  border: 1px solid #c5d8ce;
+}
+
 .catch-prompt {
   margin: 0.5rem 0;
   font-size: clamp(1.15rem, 3vw, 1.65rem);
