@@ -29,6 +29,7 @@
   const choices = game.querySelector('#catch-options');
   const buttons = [...choices.querySelectorAll('button')];
   const feedback = game.querySelector('#catch-feedback');
+  const next = game.querySelector('#catch-next');
   const reset = game.querySelector('#catch-reset');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const dropPositions = [12.5, 37.5, 62.5, 87.5];
@@ -158,6 +159,7 @@
     feedback.hidden = true;
     field.hidden = !falling;
     choices.hidden = falling;
+    next.hidden = falling;
 
     if (falling) {
       movePaddle(50);
@@ -223,15 +225,20 @@
     if (!document.hidden) advanceTimer = setTimeout(advanceRound, feedbackDuration);
   }
 
+  next.addEventListener('click', advanceRound);
+
   function advanceRound() {
+    clearTimeout(advanceTimer);
     const restoreFocus = game.contains(document.activeElement);
     round += 1;
     if (round < questions.length) {
       showRound(restoreFocus);
       return;
     }
+    playing = false;
     field.hidden = true;
     choices.hidden = true;
+    next.hidden = true;
     feedback.hidden = true;
     prompt.textContent = `遊戲完成！答對 ${correct}／${questions.length} 題。`;
     if (restoreFocus) prompt.focus();
@@ -241,7 +248,7 @@
     playing = false;
     cancelAnimationFrame(animationId);
     clearTimeout(advanceTimer);
-    for (const element of [score, prompt, field, choices, feedback, reset]) element.hidden = true;
+    for (const element of [score, prompt, field, choices, feedback, next, reset]) element.hidden = true;
     intro.hidden = false;
     start.focus({ preventScroll: true });
     start.scrollIntoView({ block: 'nearest', behavior: 'instant' });
