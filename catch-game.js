@@ -30,7 +30,7 @@
   const dropPositions = [12.5, 37.5, 62.5, 87.5];
   const dropDelays = [0, 920, 370, 1550];
   const fallDuration = 6000;
-  const feedbackDuration = 3500;
+  const feedbackDuration = 2000;
   let round;
   let correct;
   let falling;
