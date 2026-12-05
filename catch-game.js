@@ -19,6 +19,10 @@
   const start = game.querySelector('#catch-start');
   const score = game.querySelector('#catch-score');
   const prompt = game.querySelector('#catch-prompt');
+  const questionNumber = document.createElement('span');
+  questionNumber.className = 'catch-question-number';
+  const questionWord = document.createElement('span');
+  questionWord.className = 'catch-question-word';
   const field = game.querySelector('#catch-field');
   const blocks = [...field.querySelectorAll('.catch-block')];
   const paddle = game.querySelector('#catch-paddle');
@@ -147,7 +151,9 @@
   function showRound(restoreFocus = true) {
     const question = questions[round];
     playing = true;
-    prompt.textContent = `第 ${round + 1}／${questions.length} 題　${question.prompt}`;
+    questionNumber.textContent = `第 ${round + 1}／${questions.length} 題`;
+    questionWord.textContent = question.prompt;
+    prompt.replaceChildren(questionNumber, ' ', questionWord);
     prompt.hidden = false;
     feedback.hidden = true;
     field.hidden = !falling;

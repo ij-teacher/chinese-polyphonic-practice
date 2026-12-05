@@ -35,6 +35,18 @@
   font-weight: 700;
 }
 
+.catch-question-number {
+  margin-inline-end: 0.5rem;
+  font-size: clamp(0.875rem, 2vw, 1rem);
+  white-space: nowrap;
+}
+
+.catch-question-word {
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
 .catch-field {
   --block-height: 3.25rem;
   --paddle-bottom: 14px;
