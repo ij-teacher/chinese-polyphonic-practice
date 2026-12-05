@@ -5,11 +5,11 @@
     { prompt: '「重」要', options: ['重新', '重複', '重來', '體重'], answer: 3, reading: 'ㄓㄨㄥˋ' },
     { prompt: '快「樂」', options: ['音樂', '樂園', '樂器', '樂團'], answer: 1, reading: 'ㄌㄜˋ' },
     { prompt: '「還」錢', options: ['還好', '還有', '還書', '還沒'], answer: 2, reading: 'ㄏㄨㄢˊ' },
-    { prompt: '「教」室', options: ['教書', '教課', '教人唱歌', '教育'], answer: 3, reading: 'ㄐㄧㄠˋ' },
+    { prompt: '「教」室', options: ['教書', '教課', '教學', '教育'], answer: 3, reading: 'ㄐㄧㄠˋ' },
     { prompt: '睡「覺」', options: ['感覺', '午覺', '覺得', '發覺'], answer: 1, reading: 'ㄐㄧㄠˋ' },
     { prompt: '「種」菜', options: ['種子', '種類', '種植', '各種'], answer: 2, reading: 'ㄓㄨㄥˋ' },
     { prompt: '「假」期', options: ['假話', '假裝', '假日', '真假'], answer: 2, reading: 'ㄐㄧㄚˋ' },
-    { prompt: '「數」學', options: ['數錢', '倒數十秒', '數星星', '數字'], answer: 3, reading: 'ㄕㄨˋ' },
+    { prompt: '「數」學', options: ['數錢', '倒數', '數星星', '數字'], answer: 3, reading: 'ㄕㄨˋ' },
     { prompt: '「都」是', options: ['都市', '首都', '都有', '古都'], answer: 2, reading: 'ㄉㄡ' },
     { prompt: '「量」體重', options: ['數量', '重量', '測量', '力量'], answer: 2, reading: 'ㄌㄧㄤˊ' }
   ];
