@@ -62,14 +62,41 @@
 }
 
 .catch-paddle {
+  --paddle-light: #71f5df;
   bottom: var(--paddle-bottom);
   width: min(19%, 7rem);
   height: var(--paddle-height);
-  border: 2px solid #c3fbeb;
-  border-bottom: 4px solid #369381;
-  border-radius: 5px;
-  background: #79dbc0;
-  box-shadow: 0 0 12px #79dbc077;
+  border: 1px solid #4da198;
+  border-top: 3px solid var(--paddle-light);
+  border-radius: 4px 4px 11px 11px;
+  background:
+    repeating-linear-gradient(120deg, transparent 0 5px, #102c38 5px 8px) center / 44% 45% no-repeat,
+    linear-gradient(#3b8a89, #1e4154);
+  box-shadow: 0 4px 8px -3px var(--paddle-light);
+}
+
+.catch-paddle::before,
+.catch-paddle::after {
+  content: "";
+  position: absolute;
+  top: -8px;
+  width: 6px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--paddle-light);
+}
+
+.catch-paddle::before { left: -1px; transform: rotate(-14deg); }
+.catch-paddle::after { right: -1px; transform: rotate(14deg); }
+
+.catch-paddle.catch-paddle-hit {
+  --paddle-light: #bcff9f;
+  box-shadow: 0 0 16px var(--paddle-light);
+}
+
+.catch-paddle.catch-paddle-error {
+  --paddle-light: #ff9f8d;
+  box-shadow: 0 0 12px var(--paddle-light);
 }
 
 .catch-block {

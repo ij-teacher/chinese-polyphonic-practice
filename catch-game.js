@@ -29,6 +29,7 @@
   const reset = game.querySelector('#catch-reset');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const dropPositions = [12.5, 37.5, 62.5, 87.5];
+  const dropDelays = [0, 920, 370, 1550];
   const fallDuration = 6000;
   let round;
   let correct;
@@ -38,6 +39,7 @@
   let animationId;
   let elapsed;
   let lastFrame;
+  let pendingDrops;
 
   function movePaddle(x) {
     const edge = 50 * paddle.offsetWidth / field.clientWidth;
@@ -60,13 +62,12 @@
     showScore();
 
     if (falling) {
-      blocks.forEach((block, i) => {
-        if (i === selected) {
-          block.classList.add(matched ? 'catch-correct' : 'catch-incorrect');
-        } else {
-          block.classList.add('catch-missed');
-        }
-      });
+      if (selected !== -1) {
+        const resultClass = matched ? 'catch-correct' : 'catch-incorrect';
+        blocks[selected].classList.add(resultClass);
+        paddle.classList.add(matched ? 'catch-paddle-hit' : 'catch-paddle-error');
+        for (const { block } of pendingDrops) block.hidden = true;
+      }
     } else {
       buttons[question.answer].classList.add('catch-correct');
       if (!matched) buttons[selected].classList.add('catch-incorrect');
@@ -85,12 +86,16 @@
   }
 
   function showBlocks() {
-    blocks.forEach((block, i) => {
-      block.textContent = questions[round].options[i];
-      block.style.left = `${dropPositions[(round + i) % dropPositions.length]}%`;
+    pendingDrops = blocks.map((block, index) => {
+      const delay = dropDelays[(round * 2 + index) % dropDelays.length];
+      block.textContent = questions[round].options[index];
+      block.style.left = `${dropPositions[(round + index) % dropPositions.length]}%`;
+      block.style.setProperty('--fall-progress', 0);
       block.classList.remove('catch-correct', 'catch-incorrect', 'catch-missed');
-    });
-    field.style.setProperty('--fall-progress', 0);
+      block.hidden = delay > 0;
+      return { block, index, delay };
+    }).sort((a, b) => a.delay - b.delay);
+    paddle.classList.remove('catch-paddle-hit', 'catch-paddle-error');
     elapsed = 0;
     lastFrame = undefined;
   }
@@ -98,17 +103,29 @@
   function animate(now) {
     if (lastFrame !== undefined) elapsed += now - lastFrame;
     lastFrame = now;
-    const progress = Math.min(elapsed / fallDuration, 1);
-    field.style.setProperty('--fall-progress', progress);
-    if (progress === 1) {
+    while (pendingDrops.length && elapsed >= pendingDrops[0].delay + fallDuration) {
+      const { block, index } = pendingDrops.shift();
+      block.style.setProperty('--fall-progress', 1);
+      block.hidden = false;
       const catcher = paddle.getBoundingClientRect();
-      const selected = blocks.findIndex(block => {
-        const word = block.getBoundingClientRect();
-        const overlap = Math.min(word.right, catcher.right) - Math.max(word.left, catcher.left);
-        return overlap > Math.min(word.width, catcher.width) / 2;
-      });
-      finishRound(selected);
+      const word = block.getBoundingClientRect();
+      const overlap = Math.min(word.right, catcher.right) - Math.max(word.left, catcher.left);
+      if (overlap > Math.min(word.width, catcher.width) / 2) {
+        finishRound(index);
+        return;
+      }
+      block.classList.add('catch-missed');
+    }
+
+    if (!pendingDrops.length) {
+      finishRound(-1);
       return;
+    }
+
+    for (const { block, delay } of pendingDrops) {
+      if (elapsed < delay) break;
+      block.hidden = false;
+      block.style.setProperty('--fall-progress', (elapsed - delay) / fallDuration);
     }
     animationId = requestAnimationFrame(animate);
   }
