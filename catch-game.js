@@ -15,6 +15,45 @@
   ];
 
   const game = document.querySelector('#catch-game');
+  const qrUrl = new URL('assets/catch-game-qr.png?v=play', document.currentScript.src);
+  game.innerHTML = `
+  <div class="catch-console">
+    <div class="catch-heading">
+      <div><h2 id="catch-title">多音字接接樂</h2>
+      <p>接住與題目中標示的字讀音相同的詞，讓其他詞掉下去。</p></div>
+      <p id="catch-score" class="catch-score" hidden></p>
+    </div>
+    <div id="catch-intro">
+      <div>
+        <button id="catch-start" type="button">開始遊戲</button>
+        <button id="catch-untimed" type="button" class="secondary">不限時練習</button>
+      </div>
+      <figure class="catch-qr">
+        <img src="${qrUrl}" width="164" height="164" alt="接詞遊戲 QR code">
+        <figcaption class="small">掃描 QR code，直接開啟遊戲</figcaption>
+      </figure>
+    </div>
+    <p id="catch-prompt" class="catch-prompt" tabindex="-1" hidden></p>
+    <p id="catch-feedback" class="catch-feedback" role="status" hidden></p>
+    <div id="catch-field" class="catch-field" tabindex="0" role="group" aria-label="落下區，按左右鍵移動接板" hidden>
+      <span class="catch-block"></span>
+      <span class="catch-block"></span>
+      <span class="catch-block"></span>
+      <span class="catch-block"></span>
+      <span id="catch-paddle" class="catch-paddle" aria-hidden="true"></span>
+    </div>
+    <div id="catch-options" class="catch-options" role="group" aria-label="選擇讀音相同的詞語" hidden>
+      <button type="button"></button>
+      <button type="button"></button>
+      <button type="button"></button>
+      <button type="button"></button>
+    </div>
+    <div class="catch-actions">
+      <button id="catch-next" type="button" class="secondary" hidden>下一題</button>
+      <button id="catch-reset" type="button" class="secondary" hidden>返回遊戲選單</button>
+    </div>
+  </div>
+  `;
   const intro = game.querySelector('#catch-intro');
   const start = game.querySelector('#catch-start');
   const score = game.querySelector('#catch-score');

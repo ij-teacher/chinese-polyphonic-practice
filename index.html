@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#173d43"><meta name="description" content="用30個生活情境練習30個破音字，搭配漢語拼音、即時回饋、段落朗讀與行字繞口令。"><title>破音字語境教室</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=twister-type"><link rel="stylesheet" href="catch-game.css?v=game-qr"><script defer src="catch-game.js?v=practice-next"></script><script defer src="app.js?v=game-anchor"></script><style>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#173d43"><meta name="description" content="用30個生活情境練習30個破音字，搭配漢語拼音、即時回饋、段落朗讀與行字繞口令。"><title>破音字語境教室</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=twister-type"><link rel="stylesheet" href="catch-game.css?v=game-qr"><script defer src="catch-game.js?v=standalone"></script><script defer src="app.js?v=game-anchor"></script><style>
 #read-aloud article{max-width:72ch;margin-top:1.5rem}
 .read-aloud-paragraph{padding:1rem 0;border-top:1px solid var(--line)}
 .read-aloud-paragraph>p{margin:0 0 .65rem;line-height:1.9}
@@ -13,44 +13,7 @@
 <section id="practice"><div class="section-heading"><div><p class="eyebrow">01 / 在情境裡練習</p><h2>這個字，怎麼念？</h2></div></div><div class="practice-toolbar"><div class="page-tabs" role="group" aria-label="選擇題目範圍"><button type="button" data-page="0" aria-pressed="true">第1–10題</button><button type="button" data-page="1" aria-pressed="false">第11–20題</button><button type="button" data-page="2" aria-pressed="false">第21–30題</button></div><p id="progress" role="status" hidden>正在載入教材…</p></div><p id="storage-note" class="small" hidden>作答只儲存在此瀏覽器，不會上傳學生資料。</p><p id="load-error" role="alert" hidden></p><div class="practice-layout"><form id="quiz"><div id="questions"></div><div class="form-actions"><button id="check" type="submit" disabled>核對本頁答案</button><button id="retry" class="secondary" type="button">重做本頁</button></div><p id="page-result" class="result" aria-live="polite" hidden></p></form></div><div class="page-navigation"><button id="prev" class="secondary" type="button" disabled>← 上一頁</button><span id="page-number">1 / 3</span><button id="next" class="secondary" type="button">下一頁 →</button></div></section>
 <section id="reference" class="reference-section"><div class="section-heading"><div><p class="eyebrow">02 / 詞語與意思一起記</p><h2>一字多音，讀音小抄</h2><p>點開漢字，看看不同讀音的詞語與意思。只列本課用到的常見讀音。</p></div></div><div id="reading-list" class="reading-list"></div></section>
 <section id="challenge"><p class="eyebrow">03 / 進階挑戰</p><div id="tongue-twister"></div><button id="challenge-reveal" type="button" class="secondary" aria-pressed="false">顯示「行」的讀音</button><p class="small">練習方法：先慢讀，說明每個「行」的意思，再試著連起來讀。</p></section>
-<section id="catch-game" aria-labelledby="catch-title">
-  <div class="catch-console">
-    <div class="catch-heading">
-      <div><h2 id="catch-title">多音字接接樂</h2>
-      <p>接住與題目中標示的字讀音相同的詞，讓其他詞掉下去。</p></div>
-      <p id="catch-score" class="catch-score" hidden></p>
-    </div>
-    <div id="catch-intro">
-      <div>
-        <button id="catch-start" type="button">開始遊戲</button>
-        <button id="catch-untimed" type="button" class="secondary">不限時練習</button>
-      </div>
-      <figure class="catch-qr">
-        <img src="assets/catch-game-qr.png?v=play" width="164" height="164" alt="接詞遊戲 QR code">
-        <figcaption class="small">掃描 QR code，直接開啟遊戲</figcaption>
-      </figure>
-    </div>
-    <p id="catch-prompt" class="catch-prompt" tabindex="-1" hidden></p>
-    <p id="catch-feedback" class="catch-feedback" role="status" hidden></p>
-    <div id="catch-field" class="catch-field" tabindex="0" role="group" aria-label="落下區，按左右鍵移動接板" hidden>
-      <span class="catch-block"></span>
-      <span class="catch-block"></span>
-      <span class="catch-block"></span>
-      <span class="catch-block"></span>
-      <span id="catch-paddle" class="catch-paddle" aria-hidden="true"></span>
-    </div>
-    <div id="catch-options" class="catch-options" role="group" aria-label="選擇讀音相同的詞語" hidden>
-      <button type="button"></button>
-      <button type="button"></button>
-      <button type="button"></button>
-      <button type="button"></button>
-    </div>
-    <div class="catch-actions">
-      <button id="catch-next" type="button" class="secondary" hidden>下一題</button>
-      <button id="catch-reset" type="button" class="secondary" hidden>返回遊戲選單</button>
-    </div>
-  </div>
-</section>
+<section id="catch-game" aria-labelledby="catch-title"></section>
 <section id="read-aloud">
   <div class="section-heading"><div><p class="eyebrow">04 / 在文章裡練習</p><h2>段落朗讀練習</h2></div></div>
   <p>先朗讀每一段，遇到不確定的破音字，就想想它在句子中的意思。讀完再展開拼音提示，核對後重讀一次。</p>
